@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freshworks - Competitive Analysis Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="header">
+            <div class="header__content">
+                <div class="header__brand">
+                    <div class="header__logo">
+                        <h1>Freshworks</h1>
+                    </div>
+                    <div class="header__breadcrumb">
+                        <span>Dashboard</span>
+                        <span class="breadcrumb-separator">/</span>
+                        <span>Competitive Analysis</span>
+                    </div>
+                </div>
+                <div class="header__info">
+                    <div class="header__title">
+                        <h2>Competitive Analysis Dashboard</h2>
+                    </div>
+                    <div class="header__timestamp">
+                        <span>Last Updated: October 06, 2024 4:00 PM</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav">
+            <div class="nav__tabs">
+                <button class="nav__tab nav__tab--active" data-tab="executive">Executive Summary</button>
+                <button class="nav__tab" data-tab="pricing">Pricing Analysis</button>
+                <button class="nav__tab" data-tab="features">Product Features</button>
+                <button class="nav__tab" data-tab="satisfaction">Customer Satisfaction</button>
+                <button class="nav__tab" data-tab="market">Market Position</button>
+                <button class="nav__tab" data-tab="operational">Operational Performance</button>
+                <button class="nav__tab" data-tab="financial">Financial Health</button>
+                <button class="nav__tab" data-tab="insights">Strategic Insights</button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Executive Summary -->
+            <section class="section section--active" id="executive">
+                <div class="section__header">
+                    <h3>Executive Summary</h3>
+                    <p>Key competitive position highlights and performance indicators</p>
+                </div>
+                
+                <div class="metrics-grid">
+                    <div class="metric-card metric-card--success">
+                        <div class="metric-card__indicator">
+                            <div class="indicator-icon indicator-icon--growth"></div>
+                        </div>
+                        <div class="metric-card__content">
+                            <div class="metric-card__value">21%</div>
+                            <div class="metric-card__label">Revenue Growth</div>
+                            <div class="metric-card__status status--success">Strong Performance</div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card metric-card--success">
+                        <div class="metric-card__indicator">
+                            <div class="indicator-icon indicator-icon--savings"></div>
+                        </div>
+                        <div class="metric-card__content">
+                            <div class="metric-card__value">90%</div>
+                            <div class="metric-card__label">Cost Savings vs Enterprise</div>
+                            <div class="metric-card__status status--success">Major Advantage</div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card metric-card--warning">
+                        <div class="metric-card__indicator">
+                            <div class="indicator-icon indicator-icon--market"></div>
+                        </div>
+                        <div class="metric-card__content">
+                            <div class="metric-card__value">3.6%</div>
+                            <div class="metric-card__label">Market Share</div>
+                            <div class="metric-card__status status--warning">Growth Opportunity</div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card metric-card--success">
+                        <div class="metric-card__indicator">
+                            <div class="indicator-icon indicator-icon--satisfaction"></div>
+                        </div>
+                        <div class="metric-card__content">
+                            <div class="metric-card__value">88%</div>
+                            <div class="metric-card__label">Customer Satisfaction</div>
+                            <div class="metric-card__status status--success">Above Average</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="insights-grid">
+                    <div class="insight-card">
+                        <h4>Competitive Advantages</h4>
+                        <ul>
+                            <li>Most affordable pricing across all tiers</li>
+                            <li>Balanced feature set with no major gaps</li>
+                            <li>Strong customer satisfaction (88% CSAT)</li>
+                            <li>Fast response times (0.8hr average)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="insight-card">
+                        <h4>Key Challenges</h4>
+                        <ul>
+                            <li>Lower market share vs established players</li>
+                            <li>NPS behind HubSpot (52 vs 77)</li>
+                            <li>Fewer integrations than Salesforce</li>
+                            <li>Limited enterprise-grade features</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pricing Analysis -->
+            <section class="section" id="pricing">
+                <div class="section__header">
+                    <h3>Pricing Analysis</h3>
+                    <p>Comprehensive cost comparison across all competitors</p>
+                </div>
+                
+                <div class="chart-container">
+                    <div class="chart-wrapper" style="position: relative; height: 400px;">
+                        <canvas id="pricingChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="pricing-table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Company</th>
+                                <th>Free Plan</th>
+                                <th>Basic Plan</th>
+                                <th>Pro Plan</th>
+                                <th>Enterprise</th>
+                                <th>AI Add-on</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pricingTableBody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="cost-calculator">
+                    <h4>Cost Savings Calculator</h4>
+                    <div class="calculator-grid">
+                        <div class="savings-stat">
+                            <div class="savings-value">$156/month</div>
+                            <div class="savings-label">Savings vs Salesforce Pro</div>
+                        </div>
+                        <div class="savings-stat">
+                            <div class="savings-value">$66/month</div>
+                            <div class="savings-label">Savings vs Zendesk Pro</div>
+                        </div>
+                        <div class="savings-stat">
+                            <div class="savings-value">$1121/month</div>
+                            <div class="savings-label">Savings vs HubSpot Enterprise</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Product Features -->
+            <section class="section" id="features">
+                <div class="section__header">
+                    <h3>Product Features</h3>
+                    <p>Feature comparison and capability assessment</p>
+                </div>
+                
+                <div class="chart-container">
+                    <div class="chart-wrapper" style="position: relative; height: 400px;">
+                        <canvas id="featuresChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h4>Integration Capabilities</h4>
+                        <div class="integration-stats" id="integrationStats"></div>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4>Feature Ratings Overview</h4>
+                        <div class="ratings-overview" id="ratingsOverview"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Customer Satisfaction -->
+            <section class="section" id="satisfaction">
+                <div class="section__header">
+                    <h3>Customer Satisfaction</h3>
+                    <p>Customer ratings and satisfaction metrics analysis</p>
+                </div>
+                
+                <div class="chart-container">
+                    <div class="chart-wrapper" style="position: relative; height: 400px;">
+                        <canvas id="satisfactionChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="satisfaction-grid">
+                    <div class="satisfaction-card">
+                        <h4>Rating Platforms</h4>
+                        <div class="rating-platforms" id="ratingPlatforms"></div>
+                    </div>
+                    
+                    <div class="satisfaction-card">
+                        <h4>NPS vs CSAT Analysis</h4>
+                        <div class="nps-csat-analysis" id="npsCSATAnalysis"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Market Position -->
+            <section class="section" id="market">
+                <div class="section__header">
+                    <h3>Market Position</h3>
+                    <p>Market share analysis and competitive positioning</p>
+                </div>
+                
+                <div class="charts-row">
+                    <div class="chart-container">
+                        <h4>Market Share Distribution</h4>
+                        <div class="chart-wrapper" style="position: relative; height: 300px;">
+                            <canvas id="marketShareChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h4>Revenue vs Growth Rate</h4>
+                        <div class="chart-wrapper" style="position: relative; height: 300px;">
+                            <canvas id="revenueGrowthChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="market-stats" id="marketStats"></div>
+            </section>
+
+            <!-- Operational Performance -->
+            <section class="section" id="operational">
+                <div class="section__header">
+                    <h3>Operational Performance</h3>
+                    <p>SLA performance, response times, and operational efficiency</p>
+                </div>
+                
+                <div class="chart-container">
+                    <div class="chart-wrapper" style="position: relative; height: 400px;">
+                        <canvas id="operationalChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="operational-table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Company</th>
+                                <th>Uptime SLA</th>
+                                <th>API Performance</th>
+                                <th>Security Compliance</th>
+                                <th>Resolution Speed</th>
+                                <th>First Response Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="operationalTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Financial Health -->
+            <section class="section" id="financial">
+                <div class="section__header">
+                    <h3>Financial Health</h3>
+                    <p>Financial performance and investment analysis</p>
+                </div>
+                
+                <div class="financial-grid">
+                    <div class="financial-card">
+                        <h4>Revenue Growth Comparison</h4>
+                        <div class="chart-wrapper" style="position: relative; height: 250px;">
+                            <canvas id="revenueGrowthComparisonChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="financial-card">
+                        <h4>R&D Investment</h4>
+                        <div class="chart-wrapper" style="position: relative; height: 250px;">
+                            <canvas id="rdInvestmentChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="financial-table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Company</th>
+                                <th>Revenue Growth</th>
+                                <th>Operating Margin</th>
+                                <th>R&D Investment</th>
+                                <th>Market Cap (B)</th>
+                                <th>Recent Acquisitions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="financialTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Strategic Insights -->
+            <section class="section" id="insights">
+                <div class="section__header">
+                    <h3>Strategic Insights</h3>
+                    <p>SWOT analysis and strategic recommendations</p>
+                </div>
+                
+                <div class="swot-grid">
+                    <div class="swot-card swot-card--strengths">
+                        <h4>Strengths</h4>
+                        <ul id="strengthsList"></ul>
+                    </div>
+                    
+                    <div class="swot-card swot-card--weaknesses">
+                        <h4>Weaknesses</h4>
+                        <ul id="weaknessesList"></ul>
+                    </div>
+                    
+                    <div class="swot-card swot-card--opportunities">
+                        <h4>Opportunities</h4>
+                        <ul id="opportunitiesList"></ul>
+                    </div>
+                    
+                    <div class="swot-card swot-card--threats">
+                        <h4>Threats</h4>
+                        <ul id="threatsList"></ul>
+                    </div>
+                </div>
+                
+                <div class="recommendations-section">
+                    <h4>Strategic Recommendations</h4>
+                    <div class="recommendations-grid" id="recommendationsGrid"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
